@@ -14,6 +14,9 @@ import br.edu.ifgoias.academico.dto.CursoDTO;
 import br.edu.ifgoias.academico.repositories.CursoRepository;
 import jakarta.transaction.Transactional;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 @Transactional
 public class CursoService {
@@ -67,5 +70,9 @@ public class CursoService {
         Curso curso = cursoRep.findById(id)
         					  .orElseThrow(() -> new RuntimeException("Curso não encontrado com ID: " + id));
         cursoRep.delete(curso);
+    }
+
+    public List<CursoDTO> findAllByAlunoId(Long id) {
+        return cursoRep.findAllCursoByUserId(id).stream().map(cursoMapper::toDTO).collect(Collectors.toList());
     }
 }

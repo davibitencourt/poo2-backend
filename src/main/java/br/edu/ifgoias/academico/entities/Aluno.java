@@ -5,12 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -24,6 +19,7 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor // Gera construtor com todos os campos (ignora cursos pois já está sendo inicializado)
 @Entity
+@Table(name = "aluno")
 public class Aluno implements Serializable{
 
 	private static final long serialVersionUID = 1L;
